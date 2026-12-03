@@ -4,6 +4,7 @@
 
 * mod support python version (above 3.10 -> above 3.11)
 * mypy -> ty
+* update lock file
 * modify linting rules
 * remove dependency for eval
 
