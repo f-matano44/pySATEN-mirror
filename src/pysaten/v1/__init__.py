@@ -1,6 +1,6 @@
 # SPDX-License-Identifier:GPL-3.0-or-later
 
-from typing import Final, Optional, cast
+from typing import Final, cast
 
 import noisereduce as nr
 import numpy as np
@@ -20,7 +20,7 @@ def vsed_debug_v1(
     y: NDArray[floating],
     orig_sr: float,
     # -------------------------------------------
-    win_length_s: Optional[float] = None,
+    win_length_s: float | None = None,
     hop_length_s: float = 0.01,
     # -------------------------------------------
     rms_threshold: float = 0.03,
