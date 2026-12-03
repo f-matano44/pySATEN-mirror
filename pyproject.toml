@@ -7,7 +7,7 @@ name = "pysaten"
 description = 'Implementation of "SATEN, A Speech Trimming Method for Speech Corpus Construction in Text-to-Speech"'
 version = "3.0.1"
 authors = [{ name = "Fumiyoshi MATANO", email = "fumiyoshi.matano@gmail.com" }]
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 dependencies = [
     "numpy>=1.20", # for numpy.typing
     "noisereduce",
@@ -47,7 +47,6 @@ eval = [
     "speechbrain>=1.0.3",
     "webrtcvad>=2.0.10",
     "setuptools<81",
-    "pyside6>=6.10.2",
 ]
 
 [[tool.uv.index]]
