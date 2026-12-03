@@ -31,7 +31,7 @@ class vsed_debug_v2:
         offset_s: float = 0.03,
         # -------------------------------------------
         noise_seed: int = 0,
-    ):
+    ) -> None:
         # For debug code -------------------------------------------
         self.rms_threshold: Final[float] = rms_threshold
         self.zcr_threshold: Final[float] = zcr_threshold

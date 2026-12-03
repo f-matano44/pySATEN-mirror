@@ -30,11 +30,11 @@ pysaten_trim = "pysaten.pysaten:_cli_runner"
 [dependency-groups]
 dev = [
     "matplotlib>=3.10.3",
-    "mypy>=2.3.1",
     "pandas>=2.2.3",
     "pyside6>=6.10.0",
     "ruff>=0.16.6",
     "tqdm>=4.67.1",
+    "ty>=1.0.0",
 ]
 
 eval = [
@@ -67,7 +67,12 @@ line-length = 90
 
 [tool.ruff.lint]
 select = ["E", "W", "F", "I"]
+extend-select = ["ANN", "PYI"]
+preview = true
 
-[tool.mypy]
-strict = true
-ignore_missing_imports = true
+[tool.ty.rules]
+dynamic-function-decorator-return = "error"
+missing-type-argument = "error"
+possibly-unresolved-reference = "warn"
+unsound-return = "error"
+import-not-found = "ignore"
