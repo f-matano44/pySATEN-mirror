@@ -1,5 +1,9 @@
 # ChangeLog
 
+## 3.0.1
+
+* mypy -> ty
+
 ## 3.0.0
 
 * update Python API: `trim` now returns indices; remove `vsed`
