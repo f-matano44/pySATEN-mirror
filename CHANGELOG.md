@@ -4,6 +4,7 @@
 
 * mypy -> ty
 * modify linting rules
+* remove dependency for eval
 
 ## 3.0.0
 
