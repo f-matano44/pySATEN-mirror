@@ -1,5 +1,7 @@
 # pySATEN
 
+Implementation of "SATEN, A Speech Trimming Method for Speech Corpus Construction in Text-to-Speech"
+
 [![PyPI - Version](https://img.shields.io/pypi/v/pysaten)](https://pypi.org/project/pysaten/)
 [![Downloads](https://static.pepy.tech/badge/pysaten)](https://pepy.tech/project/pysaten)
 
