@@ -2,6 +2,7 @@
 
 ## 3.0.1
 
+* mod support python version (above 3.10 -> above 3.11)
 * mypy -> ty
 * modify linting rules
 * remove dependency for eval
