@@ -3,6 +3,7 @@
 ## 3.0.1
 
 * mypy -> ty
+* modify linting rules
 
 ## 3.0.0
 
