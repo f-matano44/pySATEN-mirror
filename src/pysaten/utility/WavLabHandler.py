@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 from math import inf
 from pathlib import Path
-from typing import Final, Optional
+from typing import Final
 
 import librosa
 import numpy as np
@@ -25,19 +25,19 @@ class WavLabHandler:
     __x: Final[NDArray[floating]]
     __sr: Final[float]
     __monophone_label: Final[list[_TimeAlignment]]
-    __fan_noise: Final[Optional[NDArray[floating]]]
-    __fan_noise_sr: Final[Optional[float]]
+    __fan_noise: Final[NDArray[floating] | None]
+    __fan_noise_sr: Final[float | None]
 
     def __init__(
-        self, wav_path: Path, lab_path: Path, fan_noise: Optional[Path] = None
+        self, wav_path: Path, lab_path: Path, fan_noise: Path | None = None
     ) -> None:
         # load audio
         self.__x, self.__sr = librosa.load(wav_path, sr=None)
         self.__x.flags.writeable = False  # x is immutable
 
         # load fan noise
-        fan_noise_x: Optional[NDArray[floating]] = None
-        fan_noise_sr: Optional[float] = None
+        fan_noise_x: NDArray[floating] | None = None
+        fan_noise_sr: float | None = None
         if fan_noise is not None:
             fan_noise_x, fan_noise_sr = librosa.load(fan_noise, sr=int(self.__sr))
             fan_noise_x.flags.writeable = False
@@ -74,7 +74,7 @@ class WavLabHandler:
 
     def get_fan_noise_signal(
         self,
-        snr: Optional[float],
+        snr: float | None,
         noise_seed: int,
         padding_sec: float = 0.0,
     ) -> tuple[NDArray[floating], float]:
@@ -154,7 +154,7 @@ class WavLabHandler:
         return noised_x, sr
 
     def get_noise_signal2(
-        self, snr: Optional[float], noise_type: str, noise_seed: int
+        self, snr: float | None, noise_type: str, noise_seed: int
     ) -> tuple[NDArray[floating], float]:
         x: NDArray[floating] = self.__x
         noised_x: NDArray[floating] = x.copy()

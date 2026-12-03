@@ -18,7 +18,7 @@ def _cli_runner() -> None:
     # trimming
     y, sr = librosa.load(args.input, sr=48000)
     y_trimmed: NDArray[floating] = trim(y, sr)[0]
-    sf.write(args.output, y_trimmed, sr, format="WAV", subtype="PCM_24")
+    sf.write(args.output, y_trimmed, int(sr), format="WAV", subtype="PCM_24")
 
 
 def trim(y: NDArray[floating], sr: float) -> tuple[NDArray[floating], tuple[int, int]]:
